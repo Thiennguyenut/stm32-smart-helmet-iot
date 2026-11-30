@@ -1,4 +1,4 @@
-!(image.png)# Reuse and attribution
+# Reuse and attribution
 
 Reference: https://github.com/rsecss/helmet
 
