@@ -1,0 +1,1334 @@
+{
+  "source": "C:\\Users\\ADMIN\\Downloads\\SmartHelmet_sch&pcb\\SmartHelmet_V012\\MainBoard\\SmartHelmet.kicad_sch",
+  "sha256": "a90e2e62f627538514426b80929b279dce25eb21a003ecba0c53c6299a70b766",
+  "expected_mcu_mapping": {
+    "PA0": "MQ2_ADC",
+    "PA2": "MCU_TX_ESP_RX",
+    "PA3": "ESP_TX_MCU_RX",
+    "PB6": "I2C1_SCL",
+    "PB7": "I2C1_SDA",
+    "PB10": "I2C2_SCL",
+    "PB11": "I2C2_SDA",
+    "PA8": "DHT_DATA_PA8",
+    "PB12": "LED_OUT_EN_PB12",
+    "PB13": "LED_IN_EN_PB13"
+  },
+  "mapping_verified": true,
+  "pins": [
+    {
+      "ref": "C9",
+      "value": "100n",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        134.62,
+        266.7
+      ],
+      "nets": [
+        "MQ2_ADC"
+      ]
+    },
+    {
+      "ref": "C9",
+      "value": "100n",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        134.62,
+        274.32
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J16",
+      "value": "DHT CABLE / GH3",
+      "pin": "1",
+      "name": "Pin_1",
+      "xy": [
+        299.72,
+        137.16
+      ],
+      "nets": [
+        "AUX_3V3"
+      ]
+    },
+    {
+      "ref": "J16",
+      "value": "DHT CABLE / GH3",
+      "pin": "2",
+      "name": "Pin_2",
+      "xy": [
+        299.72,
+        139.7
+      ],
+      "nets": [
+        "DHT_DATA_PA8"
+      ]
+    },
+    {
+      "ref": "J16",
+      "value": "DHT CABLE / GH3",
+      "pin": "3",
+      "name": "Pin_3",
+      "xy": [
+        299.72,
+        142.24
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J14",
+      "value": "MAX CABLE / GH6",
+      "pin": "1",
+      "name": "Pin_1",
+      "xy": [
+        299.72,
+        39.37
+      ],
+      "nets": [
+        "AUX_3V3"
+      ]
+    },
+    {
+      "ref": "J14",
+      "value": "MAX CABLE / GH6",
+      "pin": "2",
+      "name": "Pin_2",
+      "xy": [
+        299.72,
+        41.91
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J14",
+      "value": "MAX CABLE / GH6",
+      "pin": "3",
+      "name": "Pin_3",
+      "xy": [
+        299.72,
+        44.45
+      ],
+      "nets": [
+        "I2C2_SCL"
+      ]
+    },
+    {
+      "ref": "J14",
+      "value": "MAX CABLE / GH6",
+      "pin": "4",
+      "name": "Pin_4",
+      "xy": [
+        299.72,
+        46.99
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J14",
+      "value": "MAX CABLE / GH6",
+      "pin": "5",
+      "name": "Pin_5",
+      "xy": [
+        299.72,
+        49.53
+      ],
+      "nets": [
+        "I2C2_SDA"
+      ]
+    },
+    {
+      "ref": "J14",
+      "value": "MAX CABLE / GH6",
+      "pin": "6",
+      "name": "Pin_6",
+      "xy": [
+        299.72,
+        52.07
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "1",
+      "name": "VBAT",
+      "xy": [
+        46.99,
+        48.26
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "2",
+      "name": "PC13",
+      "xy": [
+        46.99,
+        50.8
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "3",
+      "name": "PC14",
+      "xy": [
+        46.99,
+        53.34
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "4",
+      "name": "PC15",
+      "xy": [
+        46.99,
+        55.88
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "5",
+      "name": "PA0",
+      "xy": [
+        46.99,
+        58.42
+      ],
+      "nets": [
+        "MQ2_ADC"
+      ]
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "6",
+      "name": "PA1",
+      "xy": [
+        46.99,
+        60.96
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "7",
+      "name": "PA2",
+      "xy": [
+        46.99,
+        63.5
+      ],
+      "nets": [
+        "MCU_TX_ESP_RX"
+      ]
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "8",
+      "name": "PA3",
+      "xy": [
+        46.99,
+        66.04
+      ],
+      "nets": [
+        "ESP_TX_MCU_RX"
+      ]
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "9",
+      "name": "PA4",
+      "xy": [
+        46.99,
+        68.58
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "10",
+      "name": "PA5",
+      "xy": [
+        46.99,
+        71.12
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "11",
+      "name": "PA6",
+      "xy": [
+        46.99,
+        73.66
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "12",
+      "name": "PA7",
+      "xy": [
+        46.99,
+        76.2
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "13",
+      "name": "PB0",
+      "xy": [
+        46.99,
+        78.74
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "14",
+      "name": "PB1",
+      "xy": [
+        46.99,
+        81.28
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "15",
+      "name": "PB10",
+      "xy": [
+        46.99,
+        83.82
+      ],
+      "nets": [
+        "I2C2_SCL"
+      ]
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "16",
+      "name": "PB11",
+      "xy": [
+        46.99,
+        86.36
+      ],
+      "nets": [
+        "I2C2_SDA"
+      ]
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "17",
+      "name": "NRST",
+      "xy": [
+        46.99,
+        88.9
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "18",
+      "name": "3V3",
+      "xy": [
+        46.99,
+        91.44
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "19",
+      "name": "GND",
+      "xy": [
+        46.99,
+        93.98
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J2",
+      "value": "BLUE PILL H1",
+      "pin": "20",
+      "name": "GND",
+      "xy": [
+        46.99,
+        96.52
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "R10",
+      "value": "10k",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        198.12,
+        124.46
+      ],
+      "nets": [
+        "AUX_3V3"
+      ]
+    },
+    {
+      "ref": "R10",
+      "value": "10k",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        198.12,
+        132.08
+      ],
+      "nets": [
+        "ESP_GPIO0"
+      ]
+    },
+    {
+      "ref": "#FLG02",
+      "value": "PWR_FLAG",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        44.45,
+        245.11
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J10",
+      "value": "AMS1117 MODULE",
+      "pin": "1",
+      "name": "GND",
+      "xy": [
+        190.5,
+        228.6
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J10",
+      "value": "AMS1117 MODULE",
+      "pin": "2",
+      "name": "OUT",
+      "xy": [
+        205.74,
+        218.44
+      ],
+      "nets": [
+        "AUX_3V3"
+      ]
+    },
+    {
+      "ref": "J10",
+      "value": "AMS1117 MODULE",
+      "pin": "3",
+      "name": "IN",
+      "xy": [
+        175.26,
+        218.44
+      ],
+      "nets": [
+        "SYS_5V"
+      ]
+    },
+    {
+      "ref": "J13",
+      "value": "2EDGR-3.81-2-R",
+      "pin": "1",
+      "name": "Pin_1",
+      "xy": [
+        31.75,
+        218.44
+      ],
+      "nets": [
+        "BATT_2S"
+      ]
+    },
+    {
+      "ref": "J13",
+      "value": "2EDGR-3.81-2-R",
+      "pin": "2",
+      "name": "Pin_2",
+      "xy": [
+        31.75,
+        220.98
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "R8",
+      "value": "10k",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        157.48,
+        124.46
+      ],
+      "nets": [
+        "AUX_3V3"
+      ]
+    },
+    {
+      "ref": "R8",
+      "value": "10k",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        157.48,
+        132.08
+      ],
+      "nets": [
+        "ESP_EN"
+      ]
+    },
+    {
+      "ref": "C11",
+      "value": "100n",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        237.49,
+        124.46
+      ],
+      "nets": [
+        "ESP_EN"
+      ]
+    },
+    {
+      "ref": "C11",
+      "value": "100n",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        237.49,
+        132.08
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J8",
+      "value": "ESP-01 / 2x4",
+      "pin": "1",
+      "name": "GND",
+      "xy": [
+        179.07,
+        83.82
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J8",
+      "value": "ESP-01 / 2x4",
+      "pin": "2",
+      "name": "GPIO2",
+      "xy": [
+        194.31,
+        78.74
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J8",
+      "value": "ESP-01 / 2x4",
+      "pin": "3",
+      "name": "GPIO0",
+      "xy": [
+        194.31,
+        73.66
+      ],
+      "nets": [
+        "ESP_GPIO0"
+      ]
+    },
+    {
+      "ref": "J8",
+      "value": "ESP-01 / 2x4",
+      "pin": "4",
+      "name": "RXD",
+      "xy": [
+        163.83,
+        68.58
+      ],
+      "nets": [
+        "MCU_TX_ESP_RX"
+      ]
+    },
+    {
+      "ref": "J8",
+      "value": "ESP-01 / 2x4",
+      "pin": "5",
+      "name": "TXD",
+      "xy": [
+        163.83,
+        73.66
+      ],
+      "nets": [
+        "ESP_TX_MCU_RX"
+      ]
+    },
+    {
+      "ref": "J8",
+      "value": "ESP-01 / 2x4",
+      "pin": "6",
+      "name": "EN",
+      "xy": [
+        194.31,
+        63.5
+      ],
+      "nets": [
+        "ESP_EN"
+      ]
+    },
+    {
+      "ref": "J8",
+      "value": "ESP-01 / 2x4",
+      "pin": "7",
+      "name": "RST",
+      "xy": [
+        194.31,
+        68.58
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J8",
+      "value": "ESP-01 / 2x4",
+      "pin": "8",
+      "name": "VCC",
+      "xy": [
+        179.07,
+        58.42
+      ],
+      "nets": [
+        "AUX_3V3"
+      ]
+    },
+    {
+      "ref": "#FLG01",
+      "value": "PWR_FLAG",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        25.4,
+        245.11
+      ],
+      "nets": [
+        "VIN_SW"
+      ]
+    },
+    {
+      "ref": "R2",
+      "value": "15k 1%",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        97.79,
+        266.7
+      ],
+      "nets": [
+        "MQ2_ADC"
+      ]
+    },
+    {
+      "ref": "R2",
+      "value": "15k 1%",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        97.79,
+        274.32
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "R3",
+      "value": "1k 1%",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        300.99,
+        229.87
+      ],
+      "nets": [
+        "LED_OUT_EN_PB12"
+      ]
+    },
+    {
+      "ref": "R3",
+      "value": "1k 1%",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        308.61,
+        229.87
+      ],
+      "nets": [
+        "LED_OUT_A"
+      ]
+    },
+    {
+      "ref": "U4",
+      "value": "LM2596S / 5V",
+      "pin": "IN+",
+      "name": "IN+",
+      "xy": [
+        96.52,
+        215.9
+      ],
+      "nets": [
+        "VIN_SW"
+      ]
+    },
+    {
+      "ref": "U4",
+      "value": "LM2596S / 5V",
+      "pin": "IN-",
+      "name": "IN-",
+      "xy": [
+        96.52,
+        220.98
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "U4",
+      "value": "LM2596S / 5V",
+      "pin": "OUT+",
+      "name": "OUT+",
+      "xy": [
+        127.0,
+        215.9
+      ],
+      "nets": [
+        "SYS_5V"
+      ]
+    },
+    {
+      "ref": "U4",
+      "value": "LM2596S / 5V",
+      "pin": "OUT-",
+      "name": "OUT-",
+      "xy": [
+        127.0,
+        220.98
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J18",
+      "value": "LED_IN CABLE / GH2",
+      "pin": "1",
+      "name": "Pin_1",
+      "xy": [
+        359.41,
+        185.42
+      ],
+      "nets": [
+        "LED_IN_A"
+      ]
+    },
+    {
+      "ref": "J18",
+      "value": "LED_IN CABLE / GH2",
+      "pin": "2",
+      "name": "Pin_2",
+      "xy": [
+        359.41,
+        187.96
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "C8",
+      "value": "100n",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        207.01,
+        161.29
+      ],
+      "nets": [
+        "AUX_3V3"
+      ]
+    },
+    {
+      "ref": "C8",
+      "value": "100n",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        207.01,
+        168.91
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "C3",
+      "value": "10u",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        167.64,
+        161.29
+      ],
+      "nets": [
+        "AUX_3V3"
+      ]
+    },
+    {
+      "ref": "C3",
+      "value": "10u",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        167.64,
+        168.91
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "R16",
+      "value": "1k 1%",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        351.79,
+        229.87
+      ],
+      "nets": [
+        "LED_IN_EN_PB13"
+      ]
+    },
+    {
+      "ref": "R16",
+      "value": "1k 1%",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        359.41,
+        229.87
+      ],
+      "nets": [
+        "LED_IN_A"
+      ]
+    },
+    {
+      "ref": "J17",
+      "value": "LED_OUT CABLE / GH2",
+      "pin": "1",
+      "name": "Pin_1",
+      "xy": [
+        299.72,
+        185.42
+      ],
+      "nets": [
+        "LED_OUT_A"
+      ]
+    },
+    {
+      "ref": "J17",
+      "value": "LED_OUT CABLE / GH2",
+      "pin": "2",
+      "name": "Pin_2",
+      "xy": [
+        299.72,
+        187.96
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J15",
+      "value": "MQ2 CABLE / GH4",
+      "pin": "1",
+      "name": "Pin_1",
+      "xy": [
+        299.72,
+        92.71
+      ],
+      "nets": [
+        "SYS_5V"
+      ]
+    },
+    {
+      "ref": "J15",
+      "value": "MQ2 CABLE / GH4",
+      "pin": "2",
+      "name": "Pin_2",
+      "xy": [
+        299.72,
+        95.25
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J15",
+      "value": "MQ2 CABLE / GH4",
+      "pin": "3",
+      "name": "Pin_3",
+      "xy": [
+        299.72,
+        97.79
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J15",
+      "value": "MQ2 CABLE / GH4",
+      "pin": "4",
+      "name": "Pin_4",
+      "xy": [
+        299.72,
+        100.33
+      ],
+      "nets": [
+        "MQ2_AO_RAW"
+      ]
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "1",
+      "name": "3V3",
+      "xy": [
+        118.11,
+        48.26
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "2",
+      "name": "GND",
+      "xy": [
+        118.11,
+        50.8
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "3",
+      "name": "5V",
+      "xy": [
+        118.11,
+        53.34
+      ],
+      "nets": [
+        "SYS_5V"
+      ]
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "4",
+      "name": "PB9",
+      "xy": [
+        118.11,
+        55.88
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "5",
+      "name": "PB8",
+      "xy": [
+        118.11,
+        58.42
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "6",
+      "name": "PB7",
+      "xy": [
+        118.11,
+        60.96
+      ],
+      "nets": [
+        "I2C1_SDA"
+      ]
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "7",
+      "name": "PB6",
+      "xy": [
+        118.11,
+        63.5
+      ],
+      "nets": [
+        "I2C1_SCL"
+      ]
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "8",
+      "name": "PB5",
+      "xy": [
+        118.11,
+        66.04
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "9",
+      "name": "PB4",
+      "xy": [
+        118.11,
+        68.58
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "10",
+      "name": "PB3",
+      "xy": [
+        118.11,
+        71.12
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "11",
+      "name": "PA15",
+      "xy": [
+        118.11,
+        73.66
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "12",
+      "name": "PA12",
+      "xy": [
+        118.11,
+        76.2
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "13",
+      "name": "PA11",
+      "xy": [
+        118.11,
+        78.74
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "14",
+      "name": "PA10",
+      "xy": [
+        118.11,
+        81.28
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "15",
+      "name": "PA9",
+      "xy": [
+        118.11,
+        83.82
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "16",
+      "name": "PA8",
+      "xy": [
+        118.11,
+        86.36
+      ],
+      "nets": [
+        "DHT_DATA_PA8"
+      ]
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "17",
+      "name": "PB15",
+      "xy": [
+        118.11,
+        88.9
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "18",
+      "name": "PB14",
+      "xy": [
+        118.11,
+        91.44
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "19",
+      "name": "PB13",
+      "xy": [
+        118.11,
+        93.98
+      ],
+      "nets": [
+        "LED_IN_EN_PB13"
+      ]
+    },
+    {
+      "ref": "J3",
+      "value": "BLUE PILL H2",
+      "pin": "20",
+      "name": "PB12",
+      "xy": [
+        118.11,
+        96.52
+      ],
+      "nets": [
+        "LED_OUT_EN_PB12"
+      ]
+    },
+    {
+      "ref": "R1",
+      "value": "10k 1%",
+      "pin": "1",
+      "name": "",
+      "xy": [
+        58.42,
+        270.51
+      ],
+      "nets": [
+        "MQ2_AO_RAW"
+      ]
+    },
+    {
+      "ref": "R1",
+      "value": "10k 1%",
+      "pin": "2",
+      "name": "",
+      "xy": [
+        66.04,
+        270.51
+      ],
+      "nets": [
+        "MQ2_ADC"
+      ]
+    },
+    {
+      "ref": "SW2",
+      "value": "ON / OFF",
+      "pin": "1",
+      "name": "A",
+      "xy": [
+        59.69,
+        218.44
+      ],
+      "nets": [
+        "BATT_2S"
+      ]
+    },
+    {
+      "ref": "SW2",
+      "value": "ON / OFF",
+      "pin": "2",
+      "name": "B",
+      "xy": [
+        69.85,
+        218.44
+      ],
+      "nets": [
+        "VIN_SW"
+      ]
+    },
+    {
+      "ref": "J4",
+      "value": "GY-521 / 1x8",
+      "pin": "1",
+      "name": "VCC",
+      "xy": [
+        62.23,
+        133.35
+      ],
+      "nets": [
+        "SYS_5V"
+      ]
+    },
+    {
+      "ref": "J4",
+      "value": "GY-521 / 1x8",
+      "pin": "2",
+      "name": "GND",
+      "xy": [
+        62.23,
+        163.83
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J4",
+      "value": "GY-521 / 1x8",
+      "pin": "3",
+      "name": "SCL",
+      "xy": [
+        77.47,
+        143.51
+      ],
+      "nets": [
+        "I2C1_SCL"
+      ]
+    },
+    {
+      "ref": "J4",
+      "value": "GY-521 / 1x8",
+      "pin": "4",
+      "name": "SDA",
+      "xy": [
+        77.47,
+        148.59
+      ],
+      "nets": [
+        "I2C1_SDA"
+      ]
+    },
+    {
+      "ref": "J4",
+      "value": "GY-521 / 1x8",
+      "pin": "5",
+      "name": "XDA",
+      "xy": [
+        46.99,
+        143.51
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J4",
+      "value": "GY-521 / 1x8",
+      "pin": "6",
+      "name": "XCL",
+      "xy": [
+        46.99,
+        148.59
+      ],
+      "nets": []
+    },
+    {
+      "ref": "J4",
+      "value": "GY-521 / 1x8",
+      "pin": "7",
+      "name": "AD0",
+      "xy": [
+        69.85,
+        163.83
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "ref": "J4",
+      "value": "GY-521 / 1x8",
+      "pin": "8",
+      "name": "INT",
+      "xy": [
+        46.99,
+        153.67
+      ],
+      "nets": []
+    }
+  ],
+  "note": "Connectivity extraction only; not KiCad ERC or physical assembly verification."
+}

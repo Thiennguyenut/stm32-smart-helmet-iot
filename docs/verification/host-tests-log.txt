@@ -1,0 +1,2 @@
+PASS: 55 logic checks (alarm/wrap, MQ hysteresis, status text, AT framing, Blynk protocol, synthetic PPG)
+PASS: 70 driver checks (MAX30102 ID/config/FIFO/retry, MPU collision/calibration, DHT frames/timeouts, ADC, ESP-AT + Blynk session)

@@ -1,0 +1,14 @@
+{
+  "verification": "PASS",
+  "images": [
+    {
+      "target": "smart_helmet",
+      "flash_image_bytes": 33204,
+      "static_ram_bytes": 8464,
+      "reserved_stack_bytes": 2048,
+      "heap_margin_bytes": 512,
+      "hardware_tested": false,
+      "hex_sha256": "ed8101d5752ef2089ff11ea1eed71bf4c545eb6776a610009645003b6e2d71b1"
+    }
+  ]
+}
