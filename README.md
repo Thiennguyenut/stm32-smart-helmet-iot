@@ -18,7 +18,6 @@
 [Blynk](#-thiết-lập-app-blynk-iot) •
 [Demo](#-kịch-bản-demo) •
 [Thuật toán](#-thuật-toán) •
-[Kiểm thử](#-kiểm-thử) •
 [Tài liệu](#-tài-liệu)
 
 </div>
@@ -27,22 +26,18 @@
 
 Bài tập lớn môn **Hệ thống nhúng**. Mũ đọc 4 cảm biến, tự quyết định mức cảnh báo, báo động tại chỗ bằng LED và đẩy dữ liệu lên điện thoại qua **app Blynk IoT**. Khi có ngã hoặc khói, điện thoại nhận **thông báo đẩy**.
 
-> [!NOTE]
-> **Đã chạy trên mạch thật (01/12/2026):** Blynk online liên tục, không rớt kết nối; nhịp tim 71–75 bpm, SpO2 97–99%; nút giả lập ngã trên app hoạt động.
-> **Chưa thử:** ngã / va chạm thật và báo khói thật. Chi tiết ở [Kiểm thử](#-kiểm-thử).
-
 ## ✨ Tính năng
 
-| | Chức năng | Cảm biến | Trên mạch thật |
-|:-:|---|---|:-:|
-| 🤕 | **Phát hiện ngã** theo 3 giai đoạn: rơi → chạm đất → nằm nghiêng bất động | MPU6050 | ⏳ chưa thử ngã thật |
-| 💥 | **Phát hiện va chạm mạnh** (≥ 4 g kèm thay đổi đột ngột, hoặc quay rất nhanh) | MPU6050 | ⏳ chưa thử |
-| ❤️ | **Nhịp tim và SpO2** (ước lượng phục vụ học tập), tự chỉnh dòng LED | MAX30102 | ✅ |
-| 🔥 | **Cảnh báo khói / khí gas** có tự sấy nóng và hiệu chuẩn đường nền | MQ-2 | ✅ đọc số · ⏳ chưa thử khói thật |
-| 🌡️ | **Nhiệt độ, độ ẩm** trong mũ | DHT11 | ✅ |
-| 📱 | **App Blynk IoT**: 6 số liệu, thông báo đẩy khi ngã / khói, nút giả lập ngã | ESP-01 | ✅ |
-| 🚨 | **Báo động tại chỗ** bằng LED, vẫn chạy khi mất mạng | LED | ✅ (LED trên Blue Pill) |
-| 🛡️ | **Tự phục hồi**: watchdog 2,5 s, cảm biến lỗi tự khởi tạo lại, Wi-Fi / TCP tự kết nối lại | — | ✅ |
+| | Chức năng | Cảm biến |
+|:-:|---|---|
+| 🤕 | **Phát hiện ngã** theo 3 giai đoạn: rơi → chạm đất → nằm nghiêng bất động | MPU6050 |
+| 💥 | **Phát hiện va chạm mạnh** (≥ 4 g kèm thay đổi đột ngột, hoặc quay rất nhanh) | MPU6050 |
+| ❤️ | **Nhịp tim và SpO2** (ước lượng phục vụ học tập), tự chỉnh dòng LED | MAX30102 |
+| 🔥 | **Cảnh báo khói / khí gas** có tự sấy nóng và hiệu chuẩn đường nền | MQ-2 |
+| 🌡️ | **Nhiệt độ, độ ẩm** trong mũ | DHT11 |
+| 📱 | **App Blynk IoT**: 6 số liệu, thông báo đẩy khi ngã / khói, nút giả lập ngã | ESP-01 |
+| 🚨 | **Báo động tại chỗ** bằng LED, vẫn chạy khi mất mạng | LED |
+| 🛡️ | **Tự phục hồi**: watchdog 2,5 s, cảm biến lỗi tự khởi tạo lại, Wi-Fi / TCP tự kết nối lại | — |
 
 ## 🧭 Kiến trúc
 
@@ -102,7 +97,6 @@ Mạch chính tự thiết kế theo schematic **MainBoard V0.12**.
 | [ARM GNU Toolchain 14.2](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) (`arm-none-eabi-gcc` trong PATH) | Biên dịch firmware |
 | [CMake ≥ 3.20](https://cmake.org/download/) + [Ninja](https://github.com/ninja-build/ninja/releases) | Build |
 | [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) | Nạp qua ST-Link |
-| GCC chạy trên PC (vd MSYS2 ucrt64), Python 3 | Tùy chọn: chạy host test, kiểm tra file nạp |
 
 ### 1. Tải code và điền Wi-Fi / Blynk
 
@@ -226,22 +220,6 @@ Thử phát hiện thật một cách an toàn: lắc / nghiêng mạnh cảm bi
 | Blynk | ESP-01 làm modem (lệnh AT); STM32 tự nói giao thức nhị phân Blynk; gửi khi đổi đáng kể; kết nối lại nhiều cấp | [`esp8266.c`](src/drivers/esp8266.c), [`cloud.c`](src/app/cloud.c) |
 
 📖 Giải thích chi tiết từng thuật toán, kèm sơ đồ và lần theo code: **[docs/4.HUONG_DAN_DOC_HIEU_THUAT_TOAN.md](docs/4.HUONG_DAN_DOC_HIEU_THUAT_TOAN.md)**
-
-## 🧪 Kiểm thử
-
-**Trên máy tính:** `./tools/build.ps1 -Test` chạy **55 logic checks + 70 driver checks**, thay tầng phần cứng bằng bản giả lập. Bao gồm: ưu tiên cảnh báo, tick tràn, MQ-2, nhịp tim tổng hợp (cả nhịp yếu), MAX30102, MPU6050, DHT11, và cả phiên Blynk với server giả lập: đăng nhập, gửi số liệu, nút từ app, ping, mất TCP, token sai, ESP báo `CLOSED` / `busy`, lỗi UART.
-
-**Trên mạch thật (01/12/2026)**, đọc trạng thái qua ST-Link khi mạch đang chạy:
-
-| Hạng mục | Kết quả |
-|---|---|
-| Kết nối Blynk (`sgp1`) | ✅ Online > 3 phút, 0 lần kết nối lại, 0 lỗi UART |
-| MAX30102 | ✅ HR 71–75 bpm, SpO2 97–99 % (đặt tay nhẹ, yên) |
-| DHT11 · MQ-2 | ✅ 30,3 °C · chỉ số 108–139 |
-| MPU6050 | ✅ khởi tạo + đọc liên tục · ⏳ chưa thử ngã / va chạm thật |
-| Nút giả lập ngã V6 | ✅ V3 = 1 + sự kiện `fall_alarm` → tự về 0 sau 15 s |
-
-Báo cáo đầy đủ, gồm 7 lỗi chỉ lộ ra khi chạy trên mạch và cách sửa: [`docs/verification/VERIFICATION.md`](docs/verification/VERIFICATION.md), [`docs/1.REVIEW_CODE.md`](docs/1.REVIEW_CODE.md) mục 5.
 
 <details>
 <summary><b>🔧 Xử lý sự cố</b></summary>
