@@ -250,10 +250,21 @@ int main(void)
     const uint8_t v10[]={20,0,10,0,7,'v','w',0,'1','0',0,'1'};
     server_sends(v10,sizeof(v10)); esp8266_task(); cloud_task();
     CHECK(g_app.base_led);
+    /* Công tắc giả lập nhịp tim V14: bật -> cờ sim_vitals, mũ gửi lại trạng thái 1; tắt -> 0 */
+    flush_tx(); flush_tx();                                    /* gửi hết phần đang chờ của V10 */
+    const uint8_t v14_on[]={20,0,11,0,7,'v','w',0,'1','4',0,'1'};
+    server_sends(v14_on,sizeof(v14_on)); esp8266_task(); cloud_task(); flush_tx();
+    CHECK(g_app.sim_vitals && tx_has("vw\0" "14\0" "1",7U));
+    const uint8_t v14_off[]={20,0,12,0,7,'v','w',0,'1','4',0,'0'};
+    server_sends(v14_off,sizeof(v14_off)); esp8266_task(); cloud_task(); flush_tx();
+    CHECK(!g_app.sim_vitals && tx_has("vw\0" "14\0" "0",7U));
     /* Cảnh báo mới -> gửi V7 ngay và sự kiện fall_alarm (thông báo điện thoại) */
     g_app.alarm=ALARM_MOTION; tick+=100U; cloud_task(); flush_tx();
     CHECK(tx_has("vw\0" "7\0" "1",6U) && tx_has("fall_alarm",10U) && (uint8_t)last_tx[0]!=0U);
     CHECK(tx_has("vw\0" "9\0" "1",6U));                       /* "Trang thai nga" = 1 */
+    /* Có khói trong lúc đang báo ngã: "Canh bao khoi" V15 vẫn gửi 1 ngay */
+    g_app.smoke_alarm=true; tick+=100U; cloud_task(); flush_tx();
+    CHECK(tx_has("vw\0" "15\0" "1",7U));
     /* Server ping -> trả lời OK cùng mã bản tin */
     const uint8_t ping[]={6,0x12,0x34,0,0};
     server_sends(ping,5U); esp8266_task(); flush_tx();

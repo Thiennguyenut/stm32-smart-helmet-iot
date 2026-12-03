@@ -31,4 +31,14 @@ typedef struct {
 } ppg_state_t;
 void ppg_reset(ppg_state_t *state, app_model_t *model);
 void ppg_push(ppg_state_t *state, app_model_t *model, uint16_t ir, uint16_t red);
+
+/* Chế độ giả lập nhịp tim / SpO2 (APP_SIM_VITALS = 1): ghi đè kết quả đo bằng giá trị của
+ * người bình thường lấy từ một mảng cho trước, cộng nhiễu ngẫu nhiên nhỏ, đổi chậm và mượt. */
+typedef struct {
+    uint32_t rng, start_ms, next_ms;
+    uint16_t hr, spo2_x10;
+    uint8_t index, step;
+    bool started;
+} vitals_sim_t;
+void vitals_sim_apply(vitals_sim_t *state, app_model_t *model, uint32_t now);
 #endif

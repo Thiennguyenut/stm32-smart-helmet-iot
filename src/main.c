@@ -18,9 +18,29 @@
 #include "dht11.h"
 #include "esp8266.h"
 #include "cloud.h"
+#include <string.h>
 
 app_model_t g_app;
 static alarm_state_t alarm_state;
+static vitals_sim_t vitals_sim;
+
+/* Đọc MAX30102. Khi công tắc giả lập V7 đang bật (chỉ có nếu build với APP_SIM_VITALS), ghi đè
+   nhịp tim / SpO2 ngay sau đó, nên g_app luôn chứa giá trị giả lập khi cloud_task đọc. */
+static void optical_task(void)
+{
+    static bool sim_was_on;
+    max30102_task();
+    bool sim_on = APP_SIM_VITALS && g_app.sim_vitals;
+    if (sim_on) {
+        vitals_sim_apply(&vitals_sim, &g_app, HAL_GetTick());
+    } else if (sim_was_on) {
+        /* Vừa tắt: bỏ số giả lập, quay về đo thật; lần bật sau lại "đo" 8 s từ đầu */
+        memset(&vitals_sim, 0, sizeof(vitals_sim));
+        g_app.hr = g_app.spo2_x10 = 0U;
+        g_app.hr_valid = g_app.spo2_valid = false;
+    }
+    sim_was_on = sim_on;
+}
 
 static void alarm_task(void)
 {
@@ -63,7 +83,7 @@ typedef struct {
 
 scheduled_task_t g_tasks[] = {
     { esp8266_task,   1U,   0U, 0U, 0U },
-    { max30102_task,  10U,  0U, 0U, 0U },
+    { optical_task,   10U,  0U, 0U, 0U },
     { motion_task,    10U,  0U, 0U, 0U },
     { alarm_task,     20U,  0U, 0U, 0U },
     { dht11_task,     1U,   0U, 0U, 0U },
@@ -79,6 +99,7 @@ int main(void)
     platform_log("MPU6050=I2C1 PB6/PB7 | MAX30102=I2C2 PB10/PB11 | DHT11=PA8 | MQ-2=PA0\r\n");
     platform_log("ESP-01=USART2 PA2/PA3 | LED out=PB12 in=PB13 | debug=USART1 115200\r\n");
     platform_log(APP_DEMO_MODE ? "DEMO MODE: MQ-2 warm-up 20 s\r\n" : "MQ-2 warm-up 180 s\r\n");
+    if (APP_SIM_VITALS) platform_log("SIM VITALS available: Blynk V7 switch / sim_vitals_on = simulated HR/SpO2\r\n");
     platform_log("Keep the helmet still for ~2 s (gyro calibration). Data: Blynk app. Type 'help'.\r\n");
     sensors_init();
     platform_watchdog_init();

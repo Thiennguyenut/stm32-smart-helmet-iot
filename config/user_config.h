@@ -51,6 +51,16 @@
 
 /* 0 = demo không gắn / không dùng MAX30102: thiếu MAX không gây cảnh báo "lỗi cảm biến"
  * (khi có MAX thì nhịp tim / SpO2 vẫn được gửi bình thường). */
+/* 1 = có chức năng GIẢ LẬP nhịp tim / SpO2, điều khiển bằng công tắc V7 trên app Blynk (hoặc lệnh
+ * sim_vitals_on / sim_vitals_off): công tắc bật thì gửi giá trị của người bình thường (HR ~70-79
+ * bpm, SpO2 ~96-99 %) có nhiễu nhỏ thay cho kết quả đo MAX30102; tắt thì đo thật. Khi khởi động
+ * công tắc luôn ở "tắt". Chỉ để trình diễn khi không đo được trên người; nên nói rõ với người xem.
+ * Bật chức năng bằng cách thêm vào user_config.private.h:   #define APP_SIM_VITALS 1
+ * 0 = không có chức năng giả lập, luôn đo thật (mặc định, bản trên GitHub / firmware/). */
+#ifndef APP_SIM_VITALS
+#define APP_SIM_VITALS 0
+#endif
+
 #ifndef APP_OPTICAL_REQUIRED
 #define APP_OPTICAL_REQUIRED 1
 #endif

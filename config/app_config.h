@@ -25,6 +25,9 @@
 #ifndef BLYNK_PIN_SPO2
 #define BLYNK_PIN_SPO2      5    /* SpO2 (%, 0 = chưa đo được) */
 #endif
+#ifndef BLYNK_PIN_SMOKE
+#define BLYNK_PIN_SMOKE     8    /* Canh bao khoi: 1 = đang cảnh báo khói (kể cả giả lập, giữ 5 s), 0 = không (Integer) */
+#endif
 #ifndef BLYNK_SPO2_DECIMALS
 #define BLYNK_SPO2_DECIMALS 0    /* 0 = gửi số nguyên (datastream Integer), 1 = gửi 1 số lẻ (Double) */
 #endif
@@ -46,6 +49,15 @@
 #endif
 #ifndef BLYNK_PIN_SIM_FALL
 #define BLYNK_PIN_SIM_FALL  6    /* Gia lap nga: nút Push trên app (app -> mũ), bấm = giống lệnh sim_fall */
+#endif
+/* Công tắc giả lập nhịp tim / SpO2 (Switch trên app, hai chiều): bật = gửi số giả lập,
+   tắt = đo thật. Chỉ có khi build với APP_SIM_VITALS = 1 (xem user_config.h). */
+#ifndef BLYNK_PIN_SIM_VITALS
+#if APP_SIM_VITALS
+#define BLYNK_PIN_SIM_VITALS 7
+#else
+#define BLYNK_PIN_SIM_VITALS -1
+#endif
 #endif
 #ifndef BLYNK_PIN_SIM_SMOKE
 #define BLYNK_PIN_SIM_SMOKE -1   /* Nút giả lập khói (app -> mũ) */

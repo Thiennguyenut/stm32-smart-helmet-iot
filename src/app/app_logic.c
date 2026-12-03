@@ -32,6 +32,7 @@ void alarm_evaluate(alarm_state_t *s, app_model_t *m, uint32_t now)
     m->sim_motion_request = m->sim_smoke_request = false;
     if (s->motion_held && time_due(now, s->motion_until)) s->motion_held = false;
     if (s->smoke_held && time_due(now, s->smoke_until)) s->smoke_held = false;
+    m->smoke_alarm = s->smoke_held;     /* cho Blynk V8: không bị cảnh báo ngã che mất */
     bool fault = !sensor_fresh(&m->motion, now, APP_STALE_MOTION_MS) ||
                  (APP_OPTICAL_REQUIRED && !sensor_fresh(&m->optical, now, APP_STALE_OPTICAL_MS)) ||
                  !sensor_fresh(&m->environment, now, APP_STALE_ENV_MS) ||
@@ -110,6 +111,58 @@ int status_format(char *out, size_t cap, const app_model_t *m, uint32_t now)
         m->alarm, alarm_name(m->alarm), m->led_out, m->led_in, m->network_ready);
     if (n < 0 || (size_t)n >= cap) { if (cap) out[0] = '\0'; return -1; }
     return n;
+}
+
+/* ---- Giả lập nhịp tim / SpO2 ---- */
+/* Nhịp tim lúc nghỉ (bpm) và SpO2 (×10) của người bình thường; mỗi 3 s chuyển sang giá trị kế */
+static const uint8_t SIM_HR[16] = { 72, 74, 75, 73, 71, 72, 76, 78, 77, 75, 73, 72, 70, 71, 73, 74 };
+static const uint16_t SIM_SPO2_X10[8] = { 975, 980, 982, 978, 976, 981, 985, 979 };
+
+static uint32_t sim_rand(vitals_sim_t *s)          /* xorshift32 */
+{
+    s->rng ^= s->rng << 13; s->rng ^= s->rng >> 17; s->rng ^= s->rng << 5;
+    return s->rng;
+}
+static int sim_jitter(vitals_sim_t *s, int range)  /* số ngẫu nhiên trong [-range, range] */
+{
+    return (int)(sim_rand(s) % (uint32_t)(2 * range + 1)) - range;
+}
+/* Tiến về đích, mỗi lần tối đa max_step: số liệu đổi mượt, không nhảy đột ngột */
+static uint16_t sim_toward(uint16_t value, int target, int max_step)
+{
+    int d = target - (int)value;
+    if (d > max_step) d = max_step;
+    if (d < -max_step) d = -max_step;
+    return (uint16_t)((int)value + d);
+}
+
+void vitals_sim_apply(vitals_sim_t *s, app_model_t *m, uint32_t now)
+{
+    if (!s->started) {
+        s->started = true;
+        s->rng = (now ^ 0x9E3779B9U) | 1U;
+        s->start_ms = s->next_ms = now;
+        s->hr = SIM_HR[0];
+        s->spo2_x10 = SIM_SPO2_X10[0];
+    }
+    m->finger = true;
+    /* 8 s đầu: "đang đo", giống thời gian gom cửa sổ của phép đo thật */
+    if ((uint32_t)(now - s->start_ms) < 8000U) {
+        m->hr = m->spo2_x10 = 0U;
+        m->hr_valid = m->spo2_valid = false;
+        return;
+    }
+    if (time_due(now, s->next_ms)) {           /* cập nhật mỗi 1 s */
+        s->next_ms = now + 1000U;
+        if (++s->step >= 3U) { s->step = 0U; s->index = (uint8_t)((s->index + 1U) % 16U); }
+        int hr_target = SIM_HR[s->index] + sim_jitter(s, 1);
+        int spo2_target = (int)SIM_SPO2_X10[s->index % 8U] + sim_jitter(s, 3);
+        if (spo2_target > 990) spo2_target = 990;
+        s->hr = sim_toward(s->hr, hr_target, 1);
+        s->spo2_x10 = sim_toward(s->spo2_x10, spo2_target, 3);
+    }
+    m->hr = s->hr; m->hr_valid = true;
+    m->spo2_x10 = s->spo2_x10; m->spo2_valid = true;
 }
 
 void ppg_reset(ppg_state_t *s, app_model_t *m)

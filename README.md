@@ -155,14 +155,15 @@ Làm trên **blynk.cloud** (máy tính) và app **Blynk IoT** (điện thoại),
 | V4 | Nhip tim | Integer | bpm | 0 – 220 | 0 = chưa đo được |
 | V5 | SpO2 | Integer | % | 0 – 100 | 0 = chưa đo được |
 | V6 | Gia lap nga | Integer | | 0 – 1 | **app → mũ**: nút Push, bấm = giả lập ngã |
+| V8 | Canh bao khoi | Integer | | 0 – 1 | 1 = đang cảnh báo khói (giữ 5 s); độc lập với V3 |
 
 <details>
 <summary><b>Các bước tạo template, event và thiết bị</b></summary>
 
 1. **Developer Zone → My Templates → New Template**: Name `Smart Helmet`, Hardware **ESP8266**, Connection **WiFi**.
-2. Tab **Datastreams**: tạo 7 Virtual Pin như bảng trên.
+2. Tab **Datastreams**: tạo các Virtual Pin như bảng trên.
 3. Tab **Events**: tạo `fall_alarm` (Critical) và `smoke_alarm` (Warning), bật **Notifications** để điện thoại hiện thông báo.
-4. Tab **Web Dashboard** (trên điện thoại: mở thiết bị → biểu tượng cờ lê): Gauge cho V0, V1, V2, V4, V5; LED hoặc Value Display cho V3; Button (Push) cho V6. **Save**.
+4. Tab **Web Dashboard** (trên điện thoại: mở thiết bị → biểu tượng cờ lê): Gauge cho V0, V1, V2, V4, V5; LED hoặc Value Display cho V3, V8; Button (Push) cho V6. **Save**.
 5. **Devices → New Device → From template → Smart Helmet** → **Device Info**: chép `BLYNK_TEMPLATE_ID` và `BLYNK_AUTH_TOKEN` vào file private.
 6. Vùng server xem ở góc dưới bên phải trang blynk.cloud (vd **SGP1** → `sgp1.blynk.cloud`). Sai vùng thì server báo token không hợp lệ.
 

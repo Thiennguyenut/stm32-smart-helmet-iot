@@ -38,9 +38,11 @@ typedef struct {
     bool mq_calibrated, smoke;
     /* Cảnh báo / đầu ra */
     uint8_t alarm;                  /* ALARM_* */
+    bool smoke_alarm;               /* đang giữ cảnh báo khói (kể cả khi ngã được ưu tiên hiển thị) */
     bool led_out, led_in, base_led;
     /* Yêu cầu từ lệnh UART/TCP, được alarm_evaluate() xử lý rồi xóa */
     bool sim_motion_request, sim_smoke_request, clear_request;
+    bool sim_vitals;                /* công tắc V7: true = gửi nhịp tim / SpO2 giả lập */
     /* Mạng / chẩn đoán */
     bool wifi_enabled, network_ready;   /* network_ready = đã đăng nhập Blynk */
     uint32_t network_retries, rx_overflows, uart_errors, dropped_logs, cloud_errors;

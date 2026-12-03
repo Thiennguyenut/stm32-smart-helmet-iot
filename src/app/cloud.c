@@ -21,7 +21,8 @@ typedef struct {
     uint32_t last_ms;
 } stream_t;
 
-enum { S_TEMP, S_HUM, S_GAS, S_FALL, S_HR, S_SPO2, S_PITCH, S_ROLL, S_ALARM, S_STATUS, S_LED, S_COUNT };
+enum { S_TEMP, S_HUM, S_GAS, S_FALL, S_HR, S_SPO2, S_PITCH, S_ROLL, S_ALARM, S_STATUS, S_LED,
+       S_SIMV, S_SMOKE, S_COUNT };
 
 /* SpO2: datastream Integer thì gửi số nguyên làm tròn (đổi >= 1 %), Double thì 1 số lẻ (đổi >= 0.5 %) */
 #define SPO2_TENTHS   (BLYNK_SPO2_DECIMALS != 0)
@@ -40,6 +41,8 @@ static stream_t streams[S_COUNT] = {
     [S_ALARM]  = STREAM(BLYNK_PIN_ALARM, 1, 0U, false),                          /* gửi ngay */
     [S_STATUS] = STREAM(BLYNK_PIN_STATUS, 1, 0U, false),
     [S_LED]    = STREAM(BLYNK_PIN_LED, 1, 0U, false),
+    [S_SIMV]   = STREAM(BLYNK_PIN_SIM_VITALS, 1, 0U, false),   /* trạng thái công tắc giả lập */
+    [S_SMOKE]  = STREAM(BLYNK_PIN_SMOKE, 1, 0U, false),        /* gửi ngay */
 };
 
 static uint32_t seen_session;
@@ -123,6 +126,7 @@ static void handle_writes(void)
     while (esp8266_take_write(&pin, value, sizeof(value))) {
         bool on = value[0] != '\0' && strcmp(value, "0") != 0;
         if (pin == BLYNK_PIN_LED) (void)app_command(on ? "led_on" : "led_off");
+        else if (pin == BLYNK_PIN_SIM_VITALS) (void)app_command(on ? "sim_vitals_on" : "sim_vitals_off");
         else if (!on) continue;                         /* nút nhả: bỏ qua */
         else if (pin == BLYNK_PIN_SIM_FALL) (void)app_command("sim_fall");
         else if (pin == BLYNK_PIN_SIM_SMOKE) (void)app_command("sim_smoke");
@@ -160,11 +164,14 @@ void cloud_task(void)
     update(&streams[S_ALARM], true, g_app.alarm, NULL, now);
     update(&streams[S_STATUS], true, status_key, status, now);
     update(&streams[S_LED], true, g_app.base_led ? 1 : 0, NULL, now);
+    /* Gửi lại trạng thái công tắc: mũ khởi động lại luôn ở "tắt", nút trên app tự về khớp */
+    update(&streams[S_SIMV], true, g_app.sim_vitals ? 1 : 0, NULL, now);
     update(&streams[S_TEMP], env, g_app.temp_x10, NULL, now);
     update(&streams[S_HUM], env, g_app.humidity_x10, NULL, now);
     update(&streams[S_GAS], gas, g_app.mq_index, NULL, now);
     update(&streams[S_HR], true, g_app.hr_valid ? g_app.hr : 0, NULL, now);
     update(&streams[S_FALL], true, g_app.alarm == ALARM_MOTION ? 1 : 0, NULL, now);
+    update(&streams[S_SMOKE], true, g_app.smoke_alarm ? 1 : 0, NULL, now);
     int32_t spo2 = !g_app.spo2_valid ? 0 : SPO2_TENTHS ? g_app.spo2_x10 : (g_app.spo2_x10 + 5) / 10;
     update(&streams[S_SPO2], true, spo2, NULL, now);
     update(&streams[S_PITCH], mpu, g_app.pitch_x10, NULL, now);

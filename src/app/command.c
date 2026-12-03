@@ -7,7 +7,7 @@
 #include <string.h>
 
 static const char HELP[] =
-    "CMD: led_on | led_off | sim_fall | sim_smoke | clear | status | help\r\n";
+    "CMD: led_on | led_off | sim_fall | sim_smoke | sim_vitals_on | sim_vitals_off | clear | status | help\r\n";
 
 bool app_command(const char *line)
 {
@@ -16,6 +16,9 @@ bool app_command(const char *line)
     /* Sự kiện giả lập: trình diễn đường cảnh báo một cách an toàn, không cần va đập mũ. */
     else if (strcmp(line, "sim_fall") == 0) g_app.sim_motion_request = true;
     else if (strcmp(line, "sim_smoke") == 0) g_app.sim_smoke_request = true;
+    /* Nhịp tim / SpO2 giả lập (chỉ có tác dụng khi build với APP_SIM_VITALS = 1) */
+    else if (strcmp(line, "sim_vitals_on") == 0) g_app.sim_vitals = true;
+    else if (strcmp(line, "sim_vitals_off") == 0) g_app.sim_vitals = false;
     else if (strcmp(line, "clear") == 0) { mpu6050_clear_alarm(); g_app.clear_request = true; }
     else if (strcmp(line, "status") == 0) {
         /* In một lần toàn bộ thông số (thông số hằng ngày xem trên app Blynk) */

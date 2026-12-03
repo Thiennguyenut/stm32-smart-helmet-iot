@@ -48,6 +48,12 @@ int main(void)
     char pretty[300]; CHECK(status_format(pretty,sizeof(pretty),&m,14102U)>0);
     CHECK(strstr(pretty,"ALARM=2 SMOKE")!=NULL && strstr(pretty,"HR=--")!=NULL);
     CHECK(status_format(pretty,10U,&m,14102U)==-1 && pretty[0]=='\0');
+    CHECK(m.smoke_alarm);
+    /* Khói và ngã cùng lúc: mã cảnh báo chung hiện ngã (ưu tiên) nhưng cờ khói (V8) vẫn bật;
+       hết 5 s giữ thì cờ khói tắt */
+    m.sim_motion_request=true; alarm_evaluate(&a,&m,14103U);
+    CHECK(m.alarm==ALARM_MOTION && m.smoke_alarm);
+    alarm_evaluate(&a,&m,14102U+APP_SMOKE_HOLD_MS); CHECK(!m.smoke_alarm && m.alarm==ALARM_MOTION);
     char x10[12]; format_x10(x10,sizeof(x10),true,-45); CHECK(strcmp(x10,"-4.5")==0);
     format_x10(x10,sizeof(x10),false,253); CHECK(strcmp(x10,"--")==0);
 
@@ -140,6 +146,22 @@ int main(void)
     CHECK(!m.hr_valid && !m.spo2_valid);
     for (unsigned i=0;i<450U;i++) ppg_push(&pp,&m,65535U,65535U);
     CHECK(!m.finger && !m.hr_valid);
-    printf("PASS: %u logic checks (alarm/wrap, MQ hysteresis, status text, AT framing, Blynk protocol, synthetic PPG)\n",checks);
+    /* Giả lập nhịp tim / SpO2: 8 s đầu chưa có số; sau đó luôn trong dải người bình thường,
+       mỗi lần cập nhật đổi tối đa 1 bpm / 0.3 %, và có thay đổi (không đứng yên một số) */
+    vitals_sim_t vs; memset(&vs,0,sizeof(vs)); memset(&m,0,sizeof(m));
+    vitals_sim_apply(&vs,&m,5000U); CHECK(!m.hr_valid && !m.spo2_valid && m.hr==0U);
+    vitals_sim_apply(&vs,&m,12999U); CHECK(!m.hr_valid);
+    unsigned hr_lo=999U, hr_hi=0U, prev_hr=0U, prev_sp=0U, bad=0U;
+    for (uint32_t t=13000U;t<13000U+600000U;t+=100U) {   /* 10 phút, gọi mỗi 100 ms */
+        vitals_sim_apply(&vs,&m,t);
+        if (!m.hr_valid || !m.spo2_valid || m.hr<68U || m.hr>80U || m.spo2_x10<955U || m.spo2_x10>990U) bad++;
+        if (prev_hr && (m.hr>prev_hr+1U || m.hr+1U<prev_hr)) bad++;
+        if (prev_sp && (m.spo2_x10>prev_sp+3U || m.spo2_x10+3U<prev_sp)) bad++;
+        prev_hr=m.hr; prev_sp=m.spo2_x10;
+        if (m.hr<hr_lo) hr_lo=m.hr;
+        if (m.hr>hr_hi) hr_hi=m.hr;
+    }
+    CHECK(bad==0U && hr_hi-hr_lo>=4U);
+    printf("PASS: %u logic checks (alarm/wrap, MQ hysteresis, status text, AT framing, Blynk protocol, synthetic PPG, simulated vitals)\n",checks);
     return 0;
 }
